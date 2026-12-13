@@ -6,6 +6,8 @@ import {
   ClipboardTextIcon,
   FileTextIcon,
   GlobeIcon,
+  IntersectSquareIcon,
+  LinkBreakIcon,
   SquaresFourIcon,
   LinkIcon,
   MapPinIcon,
@@ -59,6 +61,16 @@ const projectNavItems = [
     to: "/p/$projectId/backlinks" as const,
     label: "Backlinks",
     icon: LinkIcon,
+  },
+  {
+    to: "/p/$projectId/keyword-gap" as const,
+    label: "Keyword Gap",
+    icon: IntersectSquareIcon,
+  },
+  {
+    to: "/p/$projectId/backlink-gap" as const,
+    label: "Backlink Gap",
+    icon: LinkBreakIcon,
   },
   {
     to: "/p/$projectId/audit" as const,
@@ -136,6 +148,8 @@ export function getProjectNavGroups(projectId: string) {
         byPath("/p/$projectId/keywords"),
         byPath("/p/$projectId/domain"),
         byPath("/p/$projectId/backlinks"),
+        byPath("/p/$projectId/keyword-gap"),
+        byPath("/p/$projectId/backlink-gap"),
       ],
     },
     {

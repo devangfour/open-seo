@@ -27,6 +27,8 @@ import {
   fetchAdsKeywordIdeas,
   fetchAdsSearchVolume,
 } from "@/server/lib/dataforseo/google-ads";
+import { fetchLabsDomainIntersection } from "@/server/lib/dataforseo/labsDomainIntersection";
+import { fetchBacklinksDomainIntersection } from "@/server/lib/dataforseo/backlinksDomainIntersection";
 import {
   clampSerpDepth,
   fetchLocalSerp,
@@ -240,6 +242,9 @@ export const dataforseoPricing = {
     history: priced(fetchBacklinksHistory, (input) =>
       backlinksUsd(daysInclusive(input.dateFrom, input.dateTo)),
     ),
+    domainIntersection: priced(fetchBacklinksDomainIntersection, (input) =>
+      backlinksUsd(input.limit),
+    ),
   },
   keywords: {
     related: priced(fetchRelatedKeywords, (input) =>
@@ -306,6 +311,9 @@ export const dataforseoPricing = {
       labsUsd(input.keywords.length, input.includeClickstreamData),
     ),
     serpCompetitors: priced(fetchSerpCompetitors, (input) =>
+      labsUsd(input.limit),
+    ),
+    domainIntersection: priced(fetchLabsDomainIntersection, (input) =>
       labsUsd(input.limit),
     ),
   },

@@ -42,6 +42,8 @@ import {
   fetchAdsKeywordIdeas,
   fetchAdsSearchVolume,
 } from "@/server/lib/dataforseo/google-ads";
+import { fetchLabsDomainIntersection } from "@/server/lib/dataforseo/labsDomainIntersection";
+import { fetchBacklinksDomainIntersection } from "@/server/lib/dataforseo/backlinksDomainIntersection";
 import {
   fetchLocalSerp,
   postGoogleJobsTask,
@@ -165,6 +167,12 @@ export function createDataforseoClient(customer: BillingCustomerContext) {
         customer,
         fetchBacklinksHistory,
         dataforseoPricing.backlinks.history,
+        "backlinks",
+      ),
+      domainIntersection: meter(
+        customer,
+        fetchBacklinksDomainIntersection,
+        dataforseoPricing.backlinks.domainIntersection,
         "backlinks",
       ),
     },
@@ -300,6 +308,12 @@ export function createDataforseoClient(customer: BillingCustomerContext) {
         customer,
         fetchSerpCompetitors,
         dataforseoPricing.labs.serpCompetitors,
+        "keyword_research",
+      ),
+      domainIntersection: meter(
+        customer,
+        fetchLabsDomainIntersection,
+        dataforseoPricing.labs.domainIntersection,
         "keyword_research",
       ),
     },

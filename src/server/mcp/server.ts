@@ -39,6 +39,8 @@ import { getBacklinksOverviewTool } from "@/server/mcp/tools/get-backlinks-overv
 import { getBacklinksProfileTool } from "@/server/mcp/tools/get-backlinks-profile";
 import { getDomainKeywordSuggestionsTool } from "@/server/mcp/tools/get-domain-keyword-suggestions";
 import { getDomainOverviewTool } from "@/server/mcp/tools/get-domain-overview";
+import { getKeywordGapTool } from "@/server/mcp/tools/get-keyword-gap";
+import { getBacklinkGapTool } from "@/server/mcp/tools/get-backlink-gap";
 import { addRankTrackingKeywordsTool } from "@/server/mcp/tools/add-rank-tracking-keywords";
 import { archiveRankTrackerTool } from "@/server/mcp/tools/archive-rank-tracker";
 import { createRankTrackerTool } from "@/server/mcp/tools/create-rank-tracker";
@@ -302,6 +304,8 @@ export function registerOpenSeoTools(
   register(getDomainKeywordSuggestionsTool);
   register(getBacklinksOverviewTool);
   register(getBacklinksProfileTool);
+  register(getKeywordGapTool);
+  register(getBacklinkGapTool);
   register(getSerpResultsTool);
   register(searchSerpLocationsTool);
   register(searchGoogleJobsTool);
