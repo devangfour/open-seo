@@ -38,7 +38,8 @@
     "!.agents/**",
     "!.claude/**",
   ],
-  "ignore": ["drizzle/remote-d1.config.ts"],
+  // The mail gateway sidecar is its own package (deploy/rankora/mail-gateway/package.json).
+  "ignore": ["drizzle/remote-d1.config.ts", "deploy/rankora/mail-gateway/**"],
   // An export also used in its own file, like a zod schema beside its
   // z.infer type, is not dead code.
   "ignoreExportsUsedInFile": true,

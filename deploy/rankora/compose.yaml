@@ -75,6 +75,10 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
       CRAWLER_ACCESS_SECRET: ${CRAWLER_ACCESS_SECRET:-}
+      # Email over SMTP (docs/RANKORA_EMAIL.md). The app only learns of the
+      # mail gateway when MAIL_GATEWAY_SECRET is set.
+      MAIL_GATEWAY_URL: ${MAIL_GATEWAY_SECRET:+http://mail-gateway:8091}
+      MAIL_GATEWAY_SECRET: ${MAIL_GATEWAY_SECRET:-}
     volumes: [config:/config, web-config:/web-config]
     depends_on:
       runtime: { condition: service_started }
@@ -85,6 +89,23 @@ services:
     volumes: [config:/config:ro]
     depends_on:
       init: { condition: service_completed_successfully }
+    restart: unless-stopped
+  mail-gateway:
+    # Sends the app's emails with your SMTP account. Reachable only inside
+    # this Compose network (no published port) and every request needs
+    # MAIL_GATEWAY_SECRET. Idle until that secret is set in .env.
+    build:
+      context: mail-gateway
+    image: rankora-mail-gateway:local
+    pull_policy: build
+    environment:
+      MAIL_GATEWAY_SECRET: ${MAIL_GATEWAY_SECRET:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_SECURE: ${SMTP_SECURE:-}
     restart: unless-stopped
   web:
     # Stay on a stable (even-numbered) nginx line. Old stable lines stop being

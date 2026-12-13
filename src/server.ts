@@ -379,6 +379,11 @@ export default {
           await import("@/server/features/weekly-report/sendWeeklyReports");
         await enqueueWeeklyReportWorkflow(env);
       }),
+      withPgClient(async () => {
+        const { runSmtpEmailJobs } =
+          await import("@/server/email/smtp/smtpCronJobs");
+        await runSmtpEmailJobs();
+      }),
     ]);
     for (const result of checks)
       if (result.status === "rejected") throw result.reason;

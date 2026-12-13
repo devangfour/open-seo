@@ -1,0 +1,10 @@
+{
+  "name": "rankora-mail-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SMTP sidecar: the app posts a message here, it is sent with the operator's SMTP account.",
+  "dependencies": {
+    "nodemailer": "10.6.2"
+  }
+}
