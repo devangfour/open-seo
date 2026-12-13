@@ -119,9 +119,13 @@ services:
         target: /etc/nginx/conf.d
         read_only: true
         volume: { nocopy: true }
+    # nginx resolves `runtime` once at startup. `restart: true` recreates web
+    # whenever a deploy recreates runtime, so it never proxies to a stale IP
+    # (that left the site on 502 after a deploy).
     depends_on:
       init: { condition: service_completed_successfully }
       crawl-gateway: { condition: service_started }
+      runtime: { condition: service_healthy, restart: true }
     restart: unless-stopped
 volumes:
   storage:
