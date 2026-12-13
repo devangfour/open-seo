@@ -58,6 +58,8 @@ const allowed = [
   "GOOGLE_CLIENT_SECRET",
   "GOOGLE_MAPS_API_KEY",
   "CRAWLER_ACCESS_SECRET",
+  "MAIL_GATEWAY_URL",
+  "MAIL_GATEWAY_SECRET",
 ];
 config.vars = {
   ...secrets,
