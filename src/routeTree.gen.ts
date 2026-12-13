@@ -58,6 +58,7 @@ import { Route as AppPProjectIdAiVisibilityRouteImport } from './routes/_app/p/$
 import { Route as AppPProjectIdBacklinkGapRouteImport } from './routes/_app/p/$projectId/backlink-gap'
 import { Route as AppPProjectIdBacklinksRouteImport } from './routes/_app/p/$projectId/backlinks'
 import { Route as AppPProjectIdBrandLookupRouteImport } from './routes/_app/p/$projectId/brand-lookup'
+import { Route as AppPProjectIdClientReportRouteImport } from './routes/_app/p/$projectId/client-report'
 import { Route as AppPProjectIdContextRouteImport } from './routes/_app/p/$projectId/context'
 import { Route as AppPProjectIdDomainRouteImport } from './routes/_app/p/$projectId/domain'
 import { Route as AppPProjectIdKeywordGapRouteImport } from './routes/_app/p/$projectId/keyword-gap'
@@ -339,6 +340,12 @@ const AppPProjectIdBrandLookupRoute =
     path: '/brand-lookup',
     getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
+const AppPProjectIdClientReportRoute =
+  AppPProjectIdClientReportRouteImport.update({
+    id: '/client-report',
+    path: '/client-report',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
 const AppPProjectIdContextRoute = AppPProjectIdContextRouteImport.update({
   id: '/context',
   path: '/context',
@@ -559,6 +566,7 @@ export interface FileRoutesByFullPath {
   '/p/$projectId/backlink-gap': typeof AppPProjectIdBacklinkGapRoute
   '/p/$projectId/backlinks': typeof AppPProjectIdBacklinksRoute
   '/p/$projectId/brand-lookup': typeof AppPProjectIdBrandLookupRoute
+  '/p/$projectId/client-report': typeof AppPProjectIdClientReportRoute
   '/p/$projectId/context': typeof AppPProjectIdContextRoute
   '/p/$projectId/domain': typeof AppPProjectIdDomainRoute
   '/p/$projectId/keyword-gap': typeof AppPProjectIdKeywordGapRoute
@@ -635,6 +643,7 @@ export interface FileRoutesByTo {
   '/p/$projectId/backlink-gap': typeof AppPProjectIdBacklinkGapRoute
   '/p/$projectId/backlinks': typeof AppPProjectIdBacklinksRoute
   '/p/$projectId/brand-lookup': typeof AppPProjectIdBrandLookupRoute
+  '/p/$projectId/client-report': typeof AppPProjectIdClientReportRoute
   '/p/$projectId/context': typeof AppPProjectIdContextRoute
   '/p/$projectId/domain': typeof AppPProjectIdDomainRoute
   '/p/$projectId/keyword-gap': typeof AppPProjectIdKeywordGapRoute
@@ -715,6 +724,7 @@ export interface FileRoutesById {
   '/_app/p/$projectId/backlink-gap': typeof AppPProjectIdBacklinkGapRoute
   '/_app/p/$projectId/backlinks': typeof AppPProjectIdBacklinksRoute
   '/_app/p/$projectId/brand-lookup': typeof AppPProjectIdBrandLookupRoute
+  '/_app/p/$projectId/client-report': typeof AppPProjectIdClientReportRoute
   '/_app/p/$projectId/context': typeof AppPProjectIdContextRoute
   '/_app/p/$projectId/domain': typeof AppPProjectIdDomainRoute
   '/_app/p/$projectId/keyword-gap': typeof AppPProjectIdKeywordGapRoute
@@ -796,6 +806,7 @@ export interface FileRouteTypes {
     | '/p/$projectId/backlink-gap'
     | '/p/$projectId/backlinks'
     | '/p/$projectId/brand-lookup'
+    | '/p/$projectId/client-report'
     | '/p/$projectId/context'
     | '/p/$projectId/domain'
     | '/p/$projectId/keyword-gap'
@@ -872,6 +883,7 @@ export interface FileRouteTypes {
     | '/p/$projectId/backlink-gap'
     | '/p/$projectId/backlinks'
     | '/p/$projectId/brand-lookup'
+    | '/p/$projectId/client-report'
     | '/p/$projectId/context'
     | '/p/$projectId/domain'
     | '/p/$projectId/keyword-gap'
@@ -951,6 +963,7 @@ export interface FileRouteTypes {
     | '/_app/p/$projectId/backlink-gap'
     | '/_app/p/$projectId/backlinks'
     | '/_app/p/$projectId/brand-lookup'
+    | '/_app/p/$projectId/client-report'
     | '/_app/p/$projectId/context'
     | '/_app/p/$projectId/domain'
     | '/_app/p/$projectId/keyword-gap'
@@ -1363,6 +1376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPProjectIdBrandLookupRouteImport
       parentRoute: typeof AppPProjectIdRouteRoute
     }
+    '/_app/p/$projectId/client-report': {
+      id: '/_app/p/$projectId/client-report'
+      path: '/client-report'
+      fullPath: '/p/$projectId/client-report'
+      preLoaderRoute: typeof AppPProjectIdClientReportRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
     '/_app/p/$projectId/context': {
       id: '/_app/p/$projectId/context'
       path: '/context'
@@ -1672,6 +1692,7 @@ interface AppPProjectIdRouteRouteChildren {
   AppPProjectIdBacklinkGapRoute: typeof AppPProjectIdBacklinkGapRoute
   AppPProjectIdBacklinksRoute: typeof AppPProjectIdBacklinksRoute
   AppPProjectIdBrandLookupRoute: typeof AppPProjectIdBrandLookupRoute
+  AppPProjectIdClientReportRoute: typeof AppPProjectIdClientReportRoute
   AppPProjectIdContextRoute: typeof AppPProjectIdContextRoute
   AppPProjectIdDomainRoute: typeof AppPProjectIdDomainRoute
   AppPProjectIdKeywordGapRoute: typeof AppPProjectIdKeywordGapRoute
@@ -1697,6 +1718,7 @@ const AppPProjectIdRouteRouteChildren: AppPProjectIdRouteRouteChildren = {
   AppPProjectIdBacklinkGapRoute: AppPProjectIdBacklinkGapRoute,
   AppPProjectIdBacklinksRoute: AppPProjectIdBacklinksRoute,
   AppPProjectIdBrandLookupRoute: AppPProjectIdBrandLookupRoute,
+  AppPProjectIdClientReportRoute: AppPProjectIdClientReportRoute,
   AppPProjectIdContextRoute: AppPProjectIdContextRoute,
   AppPProjectIdDomainRoute: AppPProjectIdDomainRoute,
   AppPProjectIdKeywordGapRoute: AppPProjectIdKeywordGapRoute,

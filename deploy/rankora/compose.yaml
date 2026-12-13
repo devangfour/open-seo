@@ -79,6 +79,8 @@ services:
       # mail gateway when MAIL_GATEWAY_SECRET is set.
       MAIL_GATEWAY_URL: ${MAIL_GATEWAY_SECRET:+http://mail-gateway:8091}
       MAIL_GATEWAY_SECRET: ${MAIL_GATEWAY_SECRET:-}
+      # Client Report PDFs (docs/RANKORA_CLIENT_REPORT.md).
+      GOTENBERG_URL: http://gotenberg:3000
     volumes: [config:/config, web-config:/web-config]
     depends_on:
       runtime: { condition: service_started }
@@ -106,6 +108,27 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
       SMTP_SECURE: ${SMTP_SECURE:-}
+    restart: unless-stopped
+  gotenberg:
+    # Renders the Client Report PDF from HTML with Chromium. Reachable only
+    # inside this Compose network (no published port). Locked down: Chromium
+    # may load only data: URIs and the document itself (no remote fetches, no
+    # private or public IPs), JavaScript is off, and the routes and features
+    # the app does not use (LibreOffice, PDF tools, download-from, webhooks)
+    # are disabled.
+    image: gotenberg/gotenberg:8.40.0
+    command:
+      - gotenberg
+      - --chromium-deny-list=^(?!data:|file:///tmp/).*
+      - --chromium-deny-private-ips
+      - --chromium-deny-public-ips
+      - --chromium-disable-javascript
+      - --libreoffice-disable-routes
+      - --pdfengines-disable-routes
+      - --webhook-disable
+      - --api-disable-download-from
+      - --api-timeout=60s
+    mem_limit: 1g
     restart: unless-stopped
   web:
     # Stay on a stable (even-numbered) nginx line. Old stable lines stop being

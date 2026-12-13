@@ -4,6 +4,7 @@ import {
   BrainIcon,
   ChartLineIcon,
   ClipboardTextIcon,
+  FilePdfIcon,
   FileTextIcon,
   GlobeIcon,
   IntersectSquareIcon,
@@ -99,6 +100,11 @@ const projectNavItems = [
     icon: FileTextIcon,
   },
   {
+    to: "/p/$projectId/client-report" as const,
+    label: "Client Report",
+    icon: FilePdfIcon,
+  },
+  {
     to: "/p/$projectId/context" as const,
     label: "Context",
     icon: BrainIcon,
@@ -174,6 +180,7 @@ export function getProjectNavGroups(projectId: string) {
       label: "AI Tools",
       items: [
         byPath("/p/$projectId/reports"),
+        byPath("/p/$projectId/client-report"),
         byPath("/p/$projectId/context"),
         aiNavItem,
       ],

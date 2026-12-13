@@ -60,6 +60,7 @@ const allowed = [
   "CRAWLER_ACCESS_SECRET",
   "MAIL_GATEWAY_URL",
   "MAIL_GATEWAY_SECRET",
+  "GOTENBERG_URL",
 ];
 config.vars = {
   ...secrets,

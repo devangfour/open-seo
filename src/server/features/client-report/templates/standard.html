@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{clientName}} SEO report</title>
+    <style>
+      {{{fontFaceCss}}}
+
+      :root {
+        --brand: {{brandColor}};
+        --brand-tint: color-mix(in srgb, var(--brand) 9%, #fff);
+        --ground: #ffffff;
+        --ink: #111418;
+        --ink-2: #4a5059;
+        --ink-3: #7c838d;
+        --line: #e4e7eb;
+        --panel: #f5f6f7;
+        --up: #1a7f4b;
+        --down: #c2362b;
+        --warn: #c98a12;
+        --display: "Instrument Serif", Georgia, "DejaVu Serif", serif;
+        --body: "Instrument Sans", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+      }
+      @page {
+        size: A4;
+        margin: 16mm 16mm 20mm;
+        @bottom-left {
+          content: {{{footerText}}};
+          font-family: "Instrument Sans", Arial, sans-serif;
+          font-size: 8pt;
+          color: #7c838d;
+        }
+        @bottom-right {
+          content: counter(page) " / " counter(pages);
+          font-family: "Instrument Sans", Arial, sans-serif;
+          font-size: 8pt;
+          color: #7c838d;
+        }
+      }
+      @page :first {
+        margin: 0;
+        @bottom-left { content: none; }
+        @bottom-right { content: none; }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body {
+        margin: 0;
+        background: var(--ground);
+        color: var(--ink);
+        font: 13px/1.5 var(--body);
+        counter-reset: section;
+      }
+      h1, h2, h3, p, ol, dl, dd { margin: 0; }
+      ol { padding: 0; list-style: none; }
+
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--brand);
+      }
+      .label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      /* Delta: a tinted pill whose color follows the trend. */
+      .delta {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-3);
+        background: var(--panel);
+      }
+      .delta.up { color: var(--up); background: color-mix(in srgb, var(--up) 10%, #fff); }
+      .delta.down { color: var(--down); background: color-mix(in srgb, var(--down) 10%, #fff); }
+
+      /* Cover: one full-bleed page with a brand bar on the left. */
+      .cover {
+        position: relative;
+        height: 297mm;
+        padding: 56px 64px 48px 84px;
+        display: flex;
+        flex-direction: column;
+        break-after: page;
+        overflow: hidden;
+      }
+      .cover::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 10px;
+        background: var(--brand);
+      }
+      .cover-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 44px;
+      }
+      .cover-top img { max-height: 44px; max-width: 220px; display: block; }
+      .agency-mark { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+      .cover-hero { margin-top: 170px; }
+      .cover h1 {
+        margin-top: 18px;
+        font: 400 80px/0.98 var(--display);
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+      }
+      .cover .subtitle {
+        margin-top: 18px;
+        font: italic 400 26px/1.25 var(--display);
+        color: var(--ink-2);
+      }
+      .cover .rule { width: 72px; height: 3px; background: var(--brand); margin: 34px 0; }
+      .cover-meta {
+        display: grid;
+        grid-template-columns: 1.2fr 1.2fr 1fr;
+        gap: 24px;
+      }
+      .cover-meta dd { margin-top: 6px; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+      .cover-bottom { margin-top: auto; }
+      .cover-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: var(--panel);
+        border-radius: 8px;
+        padding: 22px 24px;
+        gap: 20px;
+      }
+      .cover-kpis .value { margin: 6px 0 6px; font: 400 32px/1 var(--display); }
+      .cover-foot {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 22px;
+        font-size: 11px;
+        color: var(--ink-3);
+      }
+
+      /* Sections: each major section starts a page. */
+      .section { margin-bottom: 30px; }
+      .section.page-start { break-before: page; }
+      .section-head { margin-bottom: 22px; break-after: avoid; counter-increment: section; }
+      .section-head .tag { display: flex; align-items: center; gap: 10px; }
+      .section-head .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 22px;
+        border: 1.5px solid var(--brand);
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--brand);
+      }
+      .section-head .num::before { content: counter(section, decimal-leading-zero); }
+      .section-head h2 {
+        margin-top: 12px;
+        font: 400 34px/1.1 var(--display);
+        letter-spacing: -0.01em;
+      }
+      .section-head .lede { margin-top: 8px; max-width: 560px; color: var(--ink-2); font-size: 13px; }
+      h3 {
+        margin: 26px 0 8px;
+        font-size: 15px;
+        font-weight: 600;
+        break-after: avoid;
+      }
+
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      .kpis.three { grid-template-columns: repeat(3, 1fr); }
+      .kpi { background: var(--panel); border-radius: 8px; padding: 14px 16px; break-inside: avoid; }
+      .kpi .sub { font-size: 11px; color: var(--ink-3); }
+      .kpi .value { margin: 8px 0 8px; font: 400 32px/1 var(--display); font-variant-numeric: tabular-nums; }
+
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      th {
+        text-align: left;
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 6px 8px 6px 0;
+        border-bottom: 1px solid var(--ink);
+      }
+      td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      th:last-child, td:last-child { padding-right: 0; }
+      tr { break-inside: avoid; }
+      .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      td.name { overflow-wrap: anywhere; }
+      .pos {
+        display: inline-block;
+        min-width: 28px;
+        padding: 1px 6px;
+        border-radius: 4px;
+        text-align: center;
+        font-weight: 600;
+        background: var(--panel);
+      }
+      .empty { color: var(--ink-3); font-style: italic; padding: 8px 0; }
+      .note { color: var(--ink-3); font-size: 11px; margin-top: 8px; }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .two > div { break-inside: avoid; }
+
+      .sev { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+      .sev::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+      .sev.critical::before { background: var(--down); }
+      .sev.warning::before { background: var(--warn); }
+      .kpi.critical .value { color: var(--down); }
+      .kpi.warning .value { color: var(--warn); }
+
+      /* Next steps: numbered with brand serif numerals. */
+      .steps { counter-reset: step; }
+      .steps li {
+        counter-increment: step;
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        break-inside: avoid;
+      }
+      .steps li::before {
+        content: counter(step, decimal-leading-zero);
+        font: 400 26px/1 var(--display);
+        color: var(--brand);
+      }
+      .steps p { white-space: pre-wrap; font-size: 13px; padding-top: 3px; }
+    </style>
+  </head>
+  <body>
+    <section class="cover">
+      <div class="cover-top">
+        <div>
+          {{#logo}}<img src="{{{logo}}}" alt="{{agencyName}}" />{{/logo}}
+          {{^logo}}<span class="agency-mark">{{agencyName}}</span>{{/logo}}
+        </div>
+        <span class="label">Confidential · Client report</span>
+      </div>
+
+      <div class="cover-hero">
+        <p class="eyebrow">SEO performance report</p>
+        <h1>{{clientName}}</h1>
+        <p class="subtitle">
+          Search, rankings and site health · {{periodName}}
+        </p>
+        <div class="rule"></div>
+        <dl class="cover-meta">
+          <div>
+            <dt class="label">Website</dt>
+            <dd>{{domain}}</dd>
+          </div>
+          <div>
+            <dt class="label">Period</dt>
+            <dd>{{periodRange}}</dd>
+          </div>
+          <div>
+            <dt class="label">Prepared by</dt>
+            <dd>{{agencyName}}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="cover-bottom">
+        {{#search}}
+        <div class="cover-kpis">
+          {{#metrics}}
+          <div>
+            <div class="label">{{label}}</div>
+            <div class="value">{{value}}</div>
+            <span class="delta {{trend}}">{{change}}</span>
+          </div>
+          {{/metrics}}
+        </div>
+        {{/search}}
+        <div class="cover-foot">
+          <span>Prepared by {{agencyName}} for {{clientName}}</span>
+          <span>Generated {{generatedDate}}</span>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      {{#search}}
+      <section class="section page-start">
+        <div class="section-head">
+          <div class="tag">
+            <span class="num"></span><span class="eyebrow">Google Search</span>
+          </div>
+          <h2>Search performance</h2>
+          <p class="lede">
+            How {{domain}} appeared in Google Search ({{periodName}}), compared
+            with the period before.
+          </p>
+        </div>
+        <div class="kpis">
+          {{#metrics}}
+          <div class="kpi">
+            <div class="label">{{label}}</div>
+            <div class="value">{{value}}</div>
+            <span class="delta {{trend}}">{{change}}</span>
+          </div>
+          {{/metrics}}
+        </div>
+
+        <h3>Top queries</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Query</th>
+              <th class="num">Clicks</th>
+              <th class="num">Impr.</th>
+              <th class="num">CTR</th>
+              <th class="num">Pos.</th>
+              <th class="num">Clicks vs prev.</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#queries}}
+            <tr>
+              <td class="name">{{name}}</td>
+              <td class="num">{{clicks}}</td>
+              <td class="num">{{impressions}}</td>
+              <td class="num">{{ctr}}</td>
+              <td class="num">{{position}}</td>
+              <td class="num">
+                <span class="delta {{trend}}">{{change}}</span>
+              </td>
+            </tr>
+            {{/queries}}
+          </tbody>
+        </table>
+        {{^queries}}
+        <p class="empty">No query data for this period.</p>
+        {{/queries}}
+
+        <h3>Top pages</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th class="num">Clicks</th>
+              <th class="num">Impr.</th>
+              <th class="num">CTR</th>
+              <th class="num">Pos.</th>
+              <th class="num">Clicks vs prev.</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#pages}}
+            <tr>
+              <td class="name">{{name}}</td>
+              <td class="num">{{clicks}}</td>
+              <td class="num">{{impressions}}</td>
+              <td class="num">{{ctr}}</td>
+              <td class="num">{{position}}</td>
+              <td class="num">
+                <span class="delta {{trend}}">{{change}}</span>
+              </td>
+            </tr>
+            {{/pages}}
+          </tbody>
+        </table>
+        {{^pages}}
+        <p class="empty">No page data for this period.</p>
+        {{/pages}}
+      </section>
+      {{/search}} {{#rankings}}
+      <section class="section page-start">
+        <div class="section-head">
+          <div class="tag">
+            <span class="num"></span><span class="eyebrow">Rank tracking</span>
+          </div>
+          <h2>Keyword rankings</h2>
+          <p class="lede">
+            Where tracked keywords rank in Google now, and how they moved.
+          </p>
+        </div>
+        <div class="kpis three">
+          <div class="kpi">
+            <div class="label">Tracked keywords</div>
+            <div class="value">{{trackedCount}}</div>
+            <span class="sub">{{rankedCount}} checked</span>
+          </div>
+          <div class="kpi">
+            <div class="label">Moved up</div>
+            <div class="value">{{upCount}}</div>
+            <span class="delta up">keywords</span>
+          </div>
+          <div class="kpi">
+            <div class="label">Moved down</div>
+            <div class="value">{{downCount}}</div>
+            <span class="delta down">keywords</span>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <h3>Biggest gains</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th class="num">Pos.</th>
+                  <th class="num">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{#moversUp}}
+                <tr>
+                  <td class="name">{{keyword}}</td>
+                  <td class="num"><span class="pos">{{position}}</span></td>
+                  <td class="num"><span class="delta up">{{change}}</span></td>
+                </tr>
+                {{/moversUp}}
+              </tbody>
+            </table>
+            {{^moversUp}}
+            <p class="empty">No gains in this period.</p>
+            {{/moversUp}}
+          </div>
+          <div>
+            <h3>Biggest drops</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th class="num">Pos.</th>
+                  <th class="num">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{#moversDown}}
+                <tr>
+                  <td class="name">{{keyword}}</td>
+                  <td class="num"><span class="pos">{{position}}</span></td>
+                  <td class="num">
+                    <span class="delta down">{{change}}</span>
+                  </td>
+                </tr>
+                {{/moversDown}}
+              </tbody>
+            </table>
+            {{^moversDown}}
+            <p class="empty">No drops in this period.</p>
+            {{/moversDown}}
+          </div>
+        </div>
+
+        <h3>Current positions</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th class="num">Position</th>
+              <th class="num">Change</th>
+              <th class="num">Monthly searches</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#positions}}
+            <tr>
+              <td class="name">{{keyword}}</td>
+              <td class="num"><span class="pos">{{position}}</span></td>
+              <td class="num">
+                <span class="delta {{trend}}">{{change}}</span>
+              </td>
+              <td class="num">{{volume}}</td>
+            </tr>
+            {{/positions}}
+          </tbody>
+        </table>
+        {{#positionsCapped}}
+        <p class="note">Showing the 25 best-ranking keywords.</p>
+        {{/positionsCapped}}
+      </section>
+      {{/rankings}} {{#health}}
+      <section class="section page-start">
+        <div class="section-head">
+          <div class="tag">
+            <span class="num"></span><span class="eyebrow">Site audit</span>
+          </div>
+          <h2>Site health</h2>
+          <p class="lede">
+            Latest site audit{{#auditDate}}, completed
+            {{auditDate}}{{/auditDate}}.
+          </p>
+        </div>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">Pages crawled</div>
+            <div class="value">{{pagesCrawled}}</div>
+          </div>
+          <div class="kpi critical">
+            <div class="label">Critical</div>
+            <div class="value">{{critical}}</div>
+            <span class="sub">pages affected</span>
+          </div>
+          <div class="kpi warning">
+            <div class="label">Warnings</div>
+            <div class="value">{{warnings}}</div>
+            <span class="sub">pages affected</span>
+          </div>
+          <div class="kpi">
+            <div class="label">Notices</div>
+            <div class="value">{{info}}</div>
+            <span class="sub">pages affected</span>
+          </div>
+        </div>
+
+        <h3>Top issues</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Severity</th>
+              <th class="num">Pages</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#issues}}
+            <tr>
+              <td class="name">{{title}}</td>
+              <td><span class="sev {{severityClass}}">{{severity}}</span></td>
+              <td class="num">{{pages}}</td>
+            </tr>
+            {{/issues}}
+          </tbody>
+        </table>
+        {{^issues}}
+        <p class="empty">No issues found in the latest audit.</p>
+        {{/issues}}
+      </section>
+      {{/health}} {{#notes}}
+      <section class="section">
+        <div class="section-head">
+          <div class="tag">
+            <span class="num"></span
+            ><span class="eyebrow">Recommendations</span>
+          </div>
+          <h2>Next steps</h2>
+        </div>
+        <ol class="steps">
+          {{#paragraphs}}
+          <li><p>{{.}}</p></li>
+          {{/paragraphs}}
+        </ol>
+      </section>
+      {{/notes}}
+    </main>
+  </body>
+</html>
