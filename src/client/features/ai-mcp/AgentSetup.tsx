@@ -2,7 +2,6 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
 import { AgentList } from "./AgentList";
-import { ONE_CLICK_INSTALLS } from "./agentInstalls";
 import {
   AgentSetupPanel,
   AGENT_SETUP_DESCRIPTION,
@@ -11,7 +10,7 @@ import {
 import { getAgentSetupPrompt } from "./agentSetupPrompt";
 import { captureClientEvent } from "@/client/lib/posthog";
 import { WizardFooter } from "@/client/features/onboarding/WizardFooter";
-import { Btn, btnClass } from "@/client/components/optic";
+import { Btn } from "@/client/components/optic";
 import { getMcpAuthorizedAt } from "@/serverFunctions/onboarding";
 
 /** Last onboarding step. Onboarding finishes when the user clicks Go to
@@ -62,26 +61,6 @@ export function AgentSetup({
           setStartedSetup(true);
           captureClientEvent("onboarding:setup_prompt_copy");
         }}
-        actions={ONE_CLICK_INSTALLS.map(({ agent, name, href, Icon }) => (
-          <a
-            key={agent}
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            className={btnClass("secondary", "lg")}
-            onClick={() => {
-              setStartedSetup(true);
-              captureClientEvent("onboarding:add_to_agent_click", { agent });
-            }}
-          >
-            <Icon aria-hidden />
-            {/* "Add to" drops on narrow screens so both buttons fit one row. */}
-            <span>
-              <span className="max-sm:sr-only">Add to </span>
-              {name}
-            </span>
-          </a>
-        ))}
       >
         {connected ? (
           <p role="status" className="o-ob-plugin-ok">

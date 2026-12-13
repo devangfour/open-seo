@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { TerminalWindowIcon, XIcon } from "@phosphor-icons/react";
 import { ONE_CLICK_INSTALLS } from "@/client/features/ai-mcp/agentInstalls";
 import { captureClientEvent } from "@/client/lib/posthog";
@@ -16,24 +17,9 @@ export function DashboardAgentCard({ projectId }: { projectId: string }) {
       title="Use Rankora in ChatGPT or Claude"
       description="Research keywords and audit your site from the chatbot you already use."
     >
-      {ONE_CLICK_INSTALLS.map(({ agent, name, href, Icon }) => (
-        <a
-          key={agent}
-          className="o-btn o-btn-secondary o-sm"
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() =>
-            captureClientEvent("onboarding:add_to_agent_click", {
-              agent,
-              source: "dashboard",
-            })
-          }
-        >
-          <Icon aria-hidden />
-          Add to {name}
-        </a>
-      ))}
+      <Link to="/ai" className="o-btn o-btn-secondary o-sm">
+        Set up your agent
+      </Link>
     </AgentCard>
   );
 }
