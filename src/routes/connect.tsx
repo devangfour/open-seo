@@ -72,11 +72,11 @@ function ConnectPage() {
   return (
     <AuthPageShell>
       <AuthPageCard
-        title="Connecting OpenSEO"
+        title="Connecting Rankora"
         helperText="This takes a few seconds. You'll go back to your AI app when it's done."
         footer={
           <p>
-            Already have an OpenSEO account?{" "}
+            Already have a Rankora account?{" "}
             <a href={signInHref} className="o-auth-link">
               Sign in
             </a>

@@ -137,7 +137,7 @@ export const listSearchConsoleSitesTool = {
     }));
     const text =
       accounts.length === 0
-        ? `No Google account with Search Console access is connected to this OpenSEO user. Connect one here: ${connectUrl}`
+        ? `No Google account with Search Console access is connected to this Rankora user. Connect one here: ${connectUrl}`
         : accounts
             .map((grant) =>
               [
@@ -299,8 +299,8 @@ export const listGoogleAnalyticsPropertiesTool = {
     const text =
       accounts.length === 0
         ? context.auth.guestClaimToken
-          ? `No Google account with Google Analytics access is connected to this OpenSEO user. Connecting one needs a full OpenSEO account, which the user can create (or sign in to) here: ${buildGuestSignUpUrl(context.baseUrl, integrationsPath)}. ${GUEST_SIGN_UP_NOTE}`
-          : `No Google account with Google Analytics access is connected to this OpenSEO user. Connect one here: ${buildDashboardUrl(context.baseUrl, integrationsPath)}`
+          ? `No Google account with Google Analytics access is connected to this Rankora user. Connecting one needs a full Rankora account, which the user can create (or sign in to) here: ${buildGuestSignUpUrl(context.baseUrl, integrationsPath)}. ${GUEST_SIGN_UP_NOTE}`
+          : `No Google account with Google Analytics access is connected to this Rankora user. Connect one here: ${buildDashboardUrl(context.baseUrl, integrationsPath)}`
         : accounts
             .map((grant) =>
               [

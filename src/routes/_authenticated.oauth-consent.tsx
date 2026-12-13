@@ -134,14 +134,14 @@ function ConsentRequest({
         setError("Authorization response did not include a redirect URL.");
       }
     } catch {
-      setError("We couldn't reach OpenSEO. Please try again.");
+      setError("We couldn't reach Rankora. Please try again.");
     }
     setPendingAction(null);
   }
 
   return (
     <AuthPageCard
-      title={`Allow ${request.clientName ?? "this app"} to access your OpenSEO account?`}
+      title={`Allow ${request.clientName ?? "this app"} to access your Rankora account?`}
     >
       <div className="flex items-center gap-3">
         <div className="o-auth-avatar">

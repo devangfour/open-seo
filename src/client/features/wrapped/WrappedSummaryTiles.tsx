@@ -67,7 +67,7 @@ export function SummaryTiles({ deck }: { deck: WrappedDeckData }) {
     tiles.push(
       <Tile
         key="activity"
-        label="Actions in OpenSEO"
+        label="Actions in Rankora"
         value={fmtInt(activityTotal(activity))}
         spark={weeklyActivity(activity, deck.period)}
       />,

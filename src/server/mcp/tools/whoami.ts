@@ -71,7 +71,7 @@ export const whoamiTool = {
     }
     if (auth.guestClaimToken) {
       lines.push(
-        `Guest account: the user connected without signing up. To add credits, connect Google Search Console or Google Analytics, or use the OpenSEO web app, they need a full account. They can create one, or sign in to an existing one, at ${buildGuestSignUpUrl(auth.baseUrl)}. ${GUEST_SIGN_UP_NOTE}`,
+        `Guest account: the user connected without signing up. To add credits, connect Google Search Console or Google Analytics, or use the Rankora web app, they need a full account. They can create one, or sign in to an existing one, at ${buildGuestSignUpUrl(auth.baseUrl)}. ${GUEST_SIGN_UP_NOTE}`,
       );
     }
     return mcpResponse({

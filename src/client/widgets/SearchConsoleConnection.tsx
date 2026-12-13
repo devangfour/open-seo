@@ -33,9 +33,9 @@ export function SearchConsoleConnection({
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {setupUrl
-            ? "This self-hosted OpenSEO instance needs Google OAuth configuration before you can connect a property."
+            ? "This self-hosted Rankora instance needs Google OAuth configuration before you can connect a property."
             : connection
-              ? "Connect Google and choose a Search Console property in OpenSEO. Then return here and check the connection. Your Google sign-in stays in OpenSEO."
+              ? "Connect Google and choose a Search Console property in Rankora. Then return here and check the connection. Your Google sign-in stays in Rankora."
               : host.snapshot?.text}
         </p>
       </div>
@@ -48,8 +48,8 @@ export function SearchConsoleConnection({
             {setupUrl
               ? "Setup instructions"
               : connection
-                ? "Connect in OpenSEO"
-                : "Check connection in OpenSEO"}
+                ? "Connect in Rankora"
+                : "Check connection in Rankora"}
             <ArrowSquareOutIcon />
           </Button>
         )}

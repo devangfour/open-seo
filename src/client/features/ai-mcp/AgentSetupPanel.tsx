@@ -6,7 +6,7 @@ import type { BtnVariant } from "@/client/components/optic/Button";
 export const AGENT_SETUP_DOCS_URL = "https://openseo.so/docs/agent-setup";
 
 export const AGENT_SETUP_DESCRIPTION =
-  "Copy the setup prompt and paste it into your agent. It configures OpenSEO for you.";
+  "Copy the setup prompt and paste it into your agent. It configures Rankora for you.";
 
 export function AgentSetupPanel({
   prompt,
@@ -32,7 +32,7 @@ export function AgentSetupPanel({
             <PackageIcon aria-hidden />
           </span>
           <div>
-            <p className="o-ob-plugin-name">OpenSEO plugin</p>
+            <p className="o-ob-plugin-name">Rankora plugin</p>
             <p className="o-ob-plugin-meta">MCP connection + SEO skills</p>
           </div>
         </div>

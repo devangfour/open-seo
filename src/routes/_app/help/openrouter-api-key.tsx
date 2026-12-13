@@ -47,9 +47,9 @@ function OpenrouterApiKeyHelpPage() {
       title="Set up your OpenRouter API key"
       intro={
         <>
-          OpenSEO needs the <code>OPENROUTER_API_KEY</code> secret before AI
+          Rankora needs the <code>OPENROUTER_API_KEY</code> secret before AI
           features like Sam, the in-app SEO agent, can run. It is optional —
-          everything else in OpenSEO works without it.
+          everything else in Rankora works without it.
         </>
       }
       everyAppIntro="Sam, prompt suggestions and website research run on OpenRouter. On Every App the gateway holds the key once, for every app."
@@ -71,7 +71,7 @@ function OpenrouterApiKeyHelpPage() {
               </li>
             </ul>
           </li>
-          <li>Restart OpenSEO.</li>
+          <li>Restart Rankora.</li>
         </>
       }
       everyAppSteps={
@@ -83,7 +83,7 @@ function OpenrouterApiKeyHelpPage() {
             the key:
             <CommandBlock command="pnpm everyapp secret set OPENROUTER_API_KEY" />
           </li>
-          <li>Reload OpenSEO.</li>
+          <li>Reload Rankora.</li>
         </>
       }
       dashboardPasteStep="Paste your OpenRouter API key and save."

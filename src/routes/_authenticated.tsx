@@ -36,7 +36,7 @@ function AuthenticatedShellLayout() {
           helperText="This page isn't available right now."
         >
           <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
-            Back to OpenSEO
+            Back to Rankora
           </Link>
         </AuthPageCard>
       </AuthPageShell>

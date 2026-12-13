@@ -37,7 +37,7 @@ export const wordmarkPreloadLinks = [
  */
 export function Wordmark({
   className,
-  alt = "OpenSEO",
+  alt = "Rankora",
 }: {
   className?: string;
   alt?: string;

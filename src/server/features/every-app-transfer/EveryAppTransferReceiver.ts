@@ -162,7 +162,7 @@ async function begin(
         .values({
           id: member.id,
           email: member.email,
-          name: member.name || member.email.split("@")[0] || "OpenSEO",
+          name: member.name || member.email.split("@")[0] || "Rankora",
           emailVerified: true,
         })
         .onConflictDoNothing(),

@@ -25,8 +25,8 @@ export function ImportFromSelfHosted() {
   }
   return (
     <Row
-      label="Import from self-hosted OpenSEO"
-      description="Bring over the projects, history and chats from an OpenSEO you host yourself."
+      label="Import from self-hosted Rankora"
+      description="Bring over the projects, history and chats from a Rankora you host yourself."
     >
       <Btn size="sm" onClick={() => setOpen(true)}>
         Import
@@ -45,12 +45,12 @@ function ImportDialog({ onClose }: { onClose: () => void }) {
   const moveRunning = createCode.data === null;
   return (
     <GlassDialog
-      title="Import from self-hosted OpenSEO"
+      title="Import from self-hosted Rankora"
       description="Copies its projects and their history here."
       onClose={onClose}
     >
       <ol className="o-ws-steps">
-        <Step title={`Update your self-hosted OpenSEO to v${version}`} />
+        <Step title={`Update your self-hosted Rankora to v${version}`} />
         <Step title="Create a transfer code" done={Boolean(code)}>
           {code ? (
             <>
@@ -87,7 +87,7 @@ function ImportDialog({ onClose }: { onClose: () => void }) {
             <Note tone="bad">{getStandardErrorMessage(createCode.error)}</Note>
           ) : null}
         </Step>
-        <Step title="Paste it in your self-hosted OpenSEO">
+        <Step title="Paste it in your self-hosted Rankora">
           <p>Settings → Move to Every App → I have a Gateway</p>
         </Step>
       </ol>

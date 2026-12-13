@@ -41,7 +41,7 @@ function AuthErrorPage() {
         }
       >
         <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
-          Back to OpenSEO
+          Back to Rankora
         </Link>
       </AuthPageCard>
     </AuthPageShell>

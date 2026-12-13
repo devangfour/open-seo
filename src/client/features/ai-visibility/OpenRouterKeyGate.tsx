@@ -46,7 +46,7 @@ export function OpenRouterKeyGate({
           </p>
           <p>
             Create a key on OpenRouter, set it as{" "}
-            <code>OPENROUTER_API_KEY</code>, restart OpenSEO, then confirm here.
+            <code>OPENROUTER_API_KEY</code>, restart Rankora, then confirm here.
             The{" "}
             <Link to="/help/openrouter-api-key">
               OpenRouter API key setup guide

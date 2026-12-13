@@ -65,7 +65,7 @@ export function GoogleAccountRemovalDialog({
       title="Remove Google account?"
       description={
         <>
-          This removes the account’s {name} connection from OpenSEO. You can
+          This removes the account’s {name} connection from Rankora. You can
           reconnect it anytime.
         </>
       }

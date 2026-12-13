@@ -77,7 +77,7 @@ function MoveDialog({ onClose }: { onClose: () => void }) {
   return (
     <GlassDialog
       title="Move to Every App"
-      description="Copies your projects and their history to OpenSEO on your Gateway. Nothing is removed here."
+      description="Copies your projects and their history to Rankora on your Gateway. Nothing is removed here."
       // A click outside or Escape mustn't stop a move halfway.
       busy={moving}
       onClose={close}
@@ -170,13 +170,13 @@ function MoveSteps({
 
   return (
     <ol className="o-ws-steps">
-      <Step title="Install OpenSEO on your Gateway">
+      <Step title="Install Rankora on your Gateway">
         <CommandBlock command="everyapp install https://github.com/every-app/open-seo" />
       </Step>
       <Step title="Make a transfer code">
         <p>
-          In OpenSEO on your Gateway, open Settings and click Import from
-          self-hosted OpenSEO.
+          In Rankora on your Gateway, open Settings and click Import from
+          self-hosted Rankora.
         </p>
       </Step>
       <Step title={<label htmlFor={inputId}>Paste the code here</label>}>
@@ -262,7 +262,7 @@ function MoveDone({ origin }: { origin: string }) {
         </li>
       </ul>
       <a className="o-ws-link" href={origin} target="_blank" rel="noreferrer">
-        Open OpenSEO on your Gateway
+        Open Rankora on your Gateway
         <ArrowUpRightIcon aria-hidden />
       </a>
     </div>

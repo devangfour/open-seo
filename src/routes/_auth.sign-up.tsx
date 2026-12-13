@@ -152,7 +152,7 @@ function SignUpPage() {
           );
         }
         const result = await authClient.signUp.email({
-          name: email.split("@")[0] || "OpenSEO User",
+          name: email.split("@")[0] || "Rankora User",
           email,
           password: value.password,
           callbackURL: verificationCallbackURL.toString(),
